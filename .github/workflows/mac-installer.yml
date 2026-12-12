@@ -5,6 +5,7 @@ permissions:
 jobs:
   dmg:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,8 +14,31 @@ jobs:
       - run: npm ci
       # Universal: one installer for both Apple and Intel MacBooks.
       - run: npx electron-builder --mac dmg --universal --publish never
+      # Install from the finished .dmg, as a user would, and make sure the app starts.
+      - name: Check the installed app starts
+        run: |
+          hdiutil attach dist/*.dmg -mountpoint /tmp/dmg -nobrowse
+          cp -R "/tmp/dmg/Cloudsheet Office.app" /Applications/
+          codesign --verify --deep --strict "/Applications/Cloudsheet Office.app"
+          "/Applications/Cloudsheet Office.app/Contents/MacOS/Cloudsheet Office" &
+          pid=$!
+          sleep 20
+          kill -0 $pid
+          screencapture -x dist/launched.png || true
+          kill $pid
       - uses: actions/upload-artifact@v4
         with:
           name: Cloudsheet-Office-installer
           path: dist/*.dmg
           if-no-files-found: error
+      - name: Run the app tests on macOS
+        continue-on-error: true
+        timeout-minutes: 6
+        run: mkdir -p dist/shots && npx electron test/smoke.js --out="$PWD/dist/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            dist/launched.png
+            dist/shots/*.png
