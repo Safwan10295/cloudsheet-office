@@ -1,0 +1,34 @@
+{
+  "name": "cloudsheet-office",
+  "productName": "Cloudsheet Office",
+  "version": "1.0.0",
+  "description": "VibeOffice with OneDrive sign-in",
+  "author": "Cloudsheet Office",
+  "license": "Apache-2.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "electron test/smoke.js",
+    "dist": "electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "app.cloudsheet.office",
+    "files": [
+      "main.js",
+      "preload.js",
+      "onedrive.js",
+      "ui/**",
+      "public/**",
+      "LICENSE"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "icon": "icon.icns"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>OneDrive</title>
+<link rel="stylesheet" href="onedrive.css">
+</head>
+<body>
+<h1>OneDrive</h1>
+<div id="signin" hidden>
+  <p>Paste the application (client) ID from your Microsoft app registration (see README). Sign-in opens in your web browser.</p>
+  <input id="client" placeholder="00000000-0000-0000-0000-000000000000">
+  <button id="go" class="primary">Sign in</button>
+</div>
+<div id="files" hidden>
+  <p><span id="user"></span> <button id="out">Sign out</button></p>
+  <nav id="trail"></nav>
+  <ul id="list"></ul>
+  <div id="savebar" hidden>
+    <input id="name">
+    <button id="save" class="primary">Save here</button>
+    <button id="cancel">Cancel</button>
+  </div>
+</div>
+<p id="message"></p>
+<script src="onedrive.js"></script>
+</body>
+</html>

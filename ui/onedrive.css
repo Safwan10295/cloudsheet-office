@@ -1,0 +1,9 @@
+body { font: 14px -apple-system, "Segoe UI", sans-serif; margin: 20px; color: #222; }
+[hidden] { display: none !important; }
+h1 { color: #0f6cbd; font-size: 20px; }
+input { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; margin: 6px 0; }
+button { font: inherit; padding: 5px 12px; cursor: pointer; }
+button.primary { background: #0f6cbd; color: #fff; border: 0; border-radius: 4px; }
+ul { list-style: none; padding: 0; }
+li { padding: 9px 6px; border-bottom: 1px solid #eee; cursor: pointer; }
+li:hover { background: #eef4fb; }

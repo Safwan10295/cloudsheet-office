@@ -1,0 +1,20 @@
+name: Mac installer
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # Universal: one installer for both Apple and Intel MacBooks.
+      - run: npx electron-builder --mac dmg --universal --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cloudsheet-Office-installer
+          path: dist/*.dmg
+          if-no-files-found: error
