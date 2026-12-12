@@ -24,6 +24,7 @@
     "mac": {
       "category": "public.app-category.productivity",
       "identity": "-",
+      "hardenedRuntime": false,
       "icon": "icon.icns"
     }
   },
