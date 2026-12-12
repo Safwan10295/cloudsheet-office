@@ -4,18 +4,11 @@
 
 ## Install on a MacBook
 
-1. Install **Node.js LTS** from https://nodejs.org.
-2. Copy `cloudsheet-office-source.zip` to the Mac and double-click it in **Downloads**.
-3. In **Terminal**, one at a time:
+1. Open the repository's **Releases** page and download the `.dmg` (one file for Apple and Intel Macs).
+2. Open it and drag **Cloudsheet Office** into **Applications**.
+3. Open the app. macOS blocks it the first time (it is not signed with a paid Apple developer account): go to System Settings > Privacy & Security and click **Open Anyway**.
 
-```sh
-cd ~/Downloads/cloudsheet-office
-npm install
-npm run dist
-open dist
-```
-
-4. Open the `.dmg` and drag **Cloudsheet Office** into **Applications**. If macOS blocks it: System Settings > Privacy & Security > **Open Anyway**.
+To build a new installer: Actions > Mac installer > Run workflow.
 
 ## OneDrive
 
